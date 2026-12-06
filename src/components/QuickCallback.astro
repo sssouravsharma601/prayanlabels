@@ -1,0 +1,130 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+interface Props {
+  product?: string;
+  dark?: boolean;
+}
+const { product = '', dark = false } = Astro.props;
+const fid = `cb-phone-${(product || 'general').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<form class:list={['cb', { 'cb--dark': dark }]} action={site.formspree} method="POST" data-callback>
+  <div class="cb__text">
+    <strong>Short on time?</strong>
+    <span>Leave your number. We'll call or WhatsApp you within working hours.</span>
+  </div>
+  <div class="cb__row">
+    <label class="sr-only" for={fid}>Your WhatsApp / phone number</label>
+    <input id={fid} name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your WhatsApp number" required pattern="[0-9+()\- ]{8,}" />
+    <input type="hidden" name="product" value={product || 'Not specified'} />
+    <input type="hidden" name="_subject" value={`Callback request${product ? ': ' + product : ''}`} />
+    <input type="hidden" name="type" value="Quick callback" />
+    <div class="cb__hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+    <button class="btn btn--gold" type="submit"><Icon name="phone" /> Call me back</button>
+  </div>
+  <p class="cb__msg" role="status" hidden></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-callback]').forEach((form) => {
+    const msg = form.querySelector<HTMLElement>('.cb__msg')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const btn = form.querySelector('button')!;
+      btn.disabled = true;
+      const fd = new FormData(form);
+      fd.set('page', location.pathname);
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error();
+        form.querySelector('.cb__row')!.remove();
+        msg.textContent = "Thanks, we'll be in touch shortly.";
+        (window as any).gtag?.('event', 'generate_lead', { method: 'callback' });
+      } catch {
+        btn.disabled = false;
+        msg.textContent = 'Sorry, that did not go through. Please call or WhatsApp us.';
+      }
+      msg.hidden = false;
+    });
+  });
+</script>
+
+<style>
+  .cb {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--radius-lg);
+    border: 1px dashed #d8c69a;
+    background: #fffaf0;
+  }
+  .cb--dark {
+    background: rgb(255 255 255 / 5%);
+    border-color: rgb(231 211 160 / 35%);
+    color: #c9d3e3;
+  }
+  .cb__text {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .cb--dark .cb__text {
+    color: #aab6c8;
+  }
+  .cb__text strong {
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .cb--dark .cb__text strong {
+    color: #fff;
+  }
+  .cb__row {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .cb__row input[type='tel'] {
+    flex: 1;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    font: 400 1rem var(--sans);
+    background: #fff;
+  }
+  .cb__row input[type='tel']:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 4px rgb(23 58 107 / 12%);
+  }
+  .cb__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .cb__msg {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .cb--dark .cb__msg {
+    color: #fff;
+  }
+  @media (max-width: 720px) {
+    .cb {
+      grid-template-columns: 1fr;
+    }
+    .cb__row {
+      flex-direction: column;
+    }
+  }
+</style>

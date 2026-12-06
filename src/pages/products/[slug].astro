@@ -7,11 +7,15 @@ import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
 import { products, type Product } from '../../data/products';
 import { site, waLink } from '../../data/site';
+import { specs } from '../../data/specs';
+import SpecBuilder from '../../components/SpecBuilder.astro';
+import QuickCallback from '../../components/QuickCallback.astro';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: Product };
+const sp = specs[p.slug];
 const others = products.filter((o) => o.slug !== p.slug).slice(0, 3);
 const path = `/products/${p.slug}`;
 const schema = [
@@ -24,6 +28,11 @@ const schema = [
     brand: { '@type': 'Brand', name: site.name },
     manufacturer: { '@id': `${site.url}/#business` },
     category: 'Garment labels & trims',
+    additionalProperty: sp.sheet.map((r) => ({ '@type': 'PropertyValue', name: r.label, value: r.value })),
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: sp.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
 ---
@@ -38,6 +47,10 @@ const schema = [
       <ProductArt kind={p.art} label={`Illustration of ${p.name.toLowerCase()}`} />
     </div>
   </PageHero>
+
+  <div class="wrap cbwrap">
+    <QuickCallback product={p.formName} />
+  </div>
 
   <section class="section">
     <div class="wrap pd">
@@ -91,6 +104,45 @@ const schema = [
     </section>
   )}
 
+  <section class="section" id="spec">
+    <div class="wrap sheet">
+      <div>
+        <span class="eyebrow">Specifications</span>
+        <h2>Spec sheet</h2>
+        <table class="sheet__t">
+          <tbody>
+            {sp.sheet.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                <td>{r.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="sheet__note">Sizes listed are common starting points. Any custom size, colour or finish is possible.</p>
+      </div>
+      <SpecBuilder slug={p.slug} product={p.name} steps={sp.builder} />
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="wrap faqw">
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <h2>{p.name}: common questions</h2>
+        <a class="btn btn--ghost btn--sm" href="/contact#faq">Ordering &amp; payment FAQs <Icon name="arrow" /></a>
+      </div>
+      <div class="faqw__list">
+        {sp.faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <CtaBand title={`Ready to order ${p.name.toLowerCase()}?`} product={p.formName} />
 
   <section class="section section--ivory">
@@ -107,6 +159,86 @@ const schema = [
 </Base>
 
 <style>
+  .cbwrap {
+    margin-top: -2rem;
+    position: relative;
+  }
+  .sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .sheet__t {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .sheet__t th,
+  .sheet__t td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sheet__t th {
+    width: 36%;
+    padding-right: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sheet__t td {
+    color: var(--muted);
+  }
+  .sheet__note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .faqw {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 3rem;
+  }
+  .faqw__list {
+    display: grid;
+    gap: 0.75rem;
+  }
+  details {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 0 1.4rem;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.2rem 2rem 1.2rem 0;
+    font-weight: 600;
+    color: var(--ink);
+    position: relative;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    transition: rotate 0.2s;
+  }
+  details[open] summary::after {
+    rotate: 45deg;
+  }
+  details p {
+    color: var(--muted);
+    padding-bottom: 0.4rem;
+  }
   .pd__art {
     box-shadow: var(--shadow-lg);
   }
@@ -187,6 +319,13 @@ const schema = [
     }
     .pd__side {
       position: static;
+    }
+    .sheet,
+    .faqw {
+      grid-template-columns: 1fr;
+    }
+    .cbwrap {
+      margin-top: 1.5rem;
     }
   }
 </style>

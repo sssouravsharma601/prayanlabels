@@ -149,7 +149,7 @@ export const products: Product[] = [
   },
   {
     slug: 'wash-care-labels',
-    card: 'IS 1848 · Hindi + English',
+    card: 'ISO 3758 symbols · Hindi + English',
     anchor: 'washcare',
     name: 'Wash Care Labels',
     formName: 'Wash Care Labels',
@@ -157,15 +157,15 @@ export const products: Product[] = [
     tagline: 'Clear care symbols, domestic and export ready.',
     summary: 'ISO care symbols and fabric composition on satin ribbon, taffeta or woven labels.',
     intro:
-      'Care labels are mandatory for domestic and export markets. Ours are printed with clear ISO-standard symbols and fabric composition, in the languages your buyers need.',
+      'Retailers, marketplaces and export buyers all expect clear care labels. Ours carry IS 14452 / ISO 3758 care symbols, fibre composition and origin, in the languages your buyers need.',
     art: 'washcare',
     specs: [
-      { value: 'IS 1848', label: 'Compliant' },
+      { value: 'ISO 3758', label: 'Care symbols' },
       { value: 'Multi', label: 'Languages' },
       { value: 'Low', label: 'MOQ' },
     ],
     features: [
-      'ISO-standard care symbols',
+      'Care symbols as per IS 14452 / ISO 3758',
       'Fabric composition and country of origin',
       'Hindi, English and export languages',
       'Heat-resistant, fade-proof inks',
@@ -189,13 +189,13 @@ export const products: Product[] = [
         name: 'Taffeta care labels',
         tag: 'Taffeta',
         text: 'Economical, clear and durable labels for budget garment lines.',
-        points: ['IS 1848 compliant', 'Hindi + English', 'Low MOQ'],
+        points: ['IS 14452 symbols', 'Hindi + English', 'Low MOQ'],
       },
     ],
     uses: ['Export houses', 'Ethnic wear', 'Western wear', 'Home textiles'],
     seoTitle: 'Wash Care Label Manufacturer | Printed Satin & Woven Care Labels',
     seoDescription:
-      'IS 1848 compliant wash care labels with ISO symbols on satin, taffeta or woven. Hindi, English and export languages. Made in Ludhiana.',
+      'Wash care labels with IS 14452 / ISO 3758 care symbols on satin, taffeta or woven. Hindi, English and export languages. Made in Ludhiana.',
   },
   {
     slug: 'heat-transfer-labels',

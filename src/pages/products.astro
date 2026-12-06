@@ -6,6 +6,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { products } from '../data/products';
 import { site } from '../data/site';
+import { specs } from '../data/specs';
 
 const schema = [
   {
@@ -63,6 +64,35 @@ const schema = [
           </div>
         </article>
       ))}
+    </div>
+  </section>
+
+  <section class="section section--ivory" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">At a glance</span>
+        <h2>Compare MOQ, samples and lead times</h2>
+      </div>
+      <div class="cmp card">
+        <table>
+          <thead>
+            <tr><th scope="col">Product</th><th scope="col">Best for</th><th scope="col">Min. order</th><th scope="col">Sample</th><th scope="col">Bulk lead time</th><th scope="col"><span class="sr-only">Quote</span></th></tr>
+          </thead>
+          <tbody>
+            {products.map((p) => (
+              <tr>
+                <th scope="row"><a href={`/products/${p.slug}`}>{p.name}</a></th>
+                <td>{specs[p.slug].bestFor}</td>
+                <td>{(() => { const m = p.specs.find((x) => /Min/.test(x.label)); return m ? `${m.value} pcs` : p.slug === 'wash-care-labels' ? 'Low MOQ' : 'On request'; })()}</td>
+                <td>48 hours</td>
+                <td>{specs[p.slug].lead}</td>
+                <td><a class="btn btn--ghost btn--sm" href={`/contact?product=${p.slug}#quote`}>Quote</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp__note">Lead times start after sample approval and depend on quantity and finish. Rush orders on request.</p>
     </div>
   </section>
 
@@ -134,6 +164,48 @@ const schema = [
   .row__specs dt {
     font-size: 0.8rem;
     color: var(--muted);
+  }
+  .cmp {
+    position: relative;
+    overflow-x: auto;
+    padding: 0.5rem 1.25rem;
+  }
+  .cmp table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .cmp th,
+  .cmp td {
+    text-align: left;
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .cmp tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .cmp thead th {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .cmp tbody th a {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .cmp td {
+    color: var(--muted);
+  }
+  .cmp__note {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 1rem;
   }
   @media (max-width: 900px) {
     .row {

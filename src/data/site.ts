@@ -31,6 +31,7 @@ export function waLink(text: string) {
 export const nav = [
   { href: '/products', label: 'Products' },
   { href: '/gallery', label: 'Finishes' },
+  { href: '/guides', label: 'Guides' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
