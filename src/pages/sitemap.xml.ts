@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { products } from '../data/products';
 
-const pages = ['/', '/products', ...products.map((p) => `/products/${p.slug}`), '/gallery', '/about', '/contact'];
+const pages = ['/', '/products', ...products.map((p) => `/products/${p.slug}`), '/gallery', '/guides', '/guides/wash-care-label-guide', '/guides/woven-vs-printed-labels', '/guides/latkan-paper-and-finishes', '/about', '/contact'];
 
 export const GET: APIRoute = ({ site }) => {
   const today = new Date().toISOString().slice(0, 10);

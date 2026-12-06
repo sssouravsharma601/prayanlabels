@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+
+const guides = Object.values(import.meta.glob<{ frontmatter: Record<string, string>; url: string }>('./*.md', { eager: true }))
+  .map((g) => ({ ...g.frontmatter, url: (g.url ?? '').replace(/\.html$/, '') }))
+  .sort((a, b) => a.title.localeCompare(b.title));
+---
+
+<Base
+  title="Buyer's Guides to Garment Labels & Tags | Prayan Labels"
+  description="Practical guides for apparel brands: wash care label symbols, woven vs printed labels, and choosing latkan paper and finishes."
+  path="/guides"
+  breadcrumbs={[{ name: 'Guides', path: '/guides' }]}
+>
+  <PageHero
+    eyebrow="Buyer's guides"
+    title="Know exactly what to order."
+    lede="Short, practical guides from the people who make labels and tags every day."
+    crumbs={[{ name: 'Guides', href: '/guides' }]}
+  />
+  <section class="section">
+    <div class="wrap grid grid--3">
+      {guides.map((g) => (
+        <a class="gd card" href={g.url} data-reveal>
+          <span class="eyebrow">Guide</span>
+          <h2>{g.title}</h2>
+          <p>{g.description}</p>
+          <span class="gd__go">Read guide <Icon name="arrow" size={16} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .gd {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .gd:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .gd h2 {
+    font-size: 1.45rem;
+  }
+  .gd p {
+    color: var(--muted);
+    flex: 1;
+  }
+  .gd__go {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    font-weight: 600;
+    color: var(--navy);
+  }
+</style>

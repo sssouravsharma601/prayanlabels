@@ -1,0 +1,164 @@
+---
+import Icon from './Icon.astro';
+import type { BuilderStep } from '../data/specs';
+import { site } from '../data/site';
+
+interface Props {
+  slug: string;
+  product: string; // display name
+  steps: BuilderStep[];
+}
+const { slug, product, steps } = Astro.props;
+---
+
+<div class="sb card" data-spec-builder data-slug={slug} data-product={product} data-wa={site.whatsapp}>
+  <div class="sb__head">
+    <span class="sb__badge"><Icon name="layers" size={16} /> Spec builder</span>
+    <h2>Build your {product.toLowerCase()} spec</h2>
+    <p>Pick what you know. Leave the rest and we'll recommend it.</p>
+  </div>
+  <div class="sb__steps">
+    {steps.map((s) => (
+      <fieldset class="sb__step">
+        <legend>{s.label}</legend>
+        <div class="sb__opts">
+          {s.options.map((o) => (
+            <label class="sb__opt">
+              <input type="radio" name={`sb-${slug}-${s.key}`} value={o} data-key={s.key} />
+              <span>{o}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+  </div>
+  <div class="sb__out">
+    <div class="sb__summary" aria-live="polite">
+      <span class="sb__summary-label">Your spec</span>
+      <span class="sb__summary-text" data-summary>Nothing selected yet</span>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--gold" href={`/contact?product=${slug}#quote`} data-quote>Get a quote for this spec <Icon name="arrow" /></a>
+      <a class="btn btn--wa" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener" data-whatsapp><Icon name="whatsapp" /> Send on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-spec-builder]').forEach((root) => {
+    const { slug, product, wa } = root.dataset;
+    const out = root.querySelector<HTMLElement>('[data-summary]')!;
+    const quote = root.querySelector<HTMLAnchorElement>('[data-quote]')!;
+    const whatsapp = root.querySelector<HTMLAnchorElement>('[data-whatsapp]')!;
+    const update = () => {
+      const picks = [...root.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => `${i.dataset.key}: ${i.value}`);
+      const spec = picks.join(' · ');
+      out.textContent = spec || 'Nothing selected yet';
+      const params = new URLSearchParams({ product: slug! });
+      if (spec) params.set('spec', spec);
+      quote.href = `/contact?${params}#quote`;
+      const msg = `Hello Prayan Labels, I'd like a quote for ${product}.${spec ? '\n' + picks.join('\n') : ''}`;
+      whatsapp.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+    };
+    root.addEventListener('change', update);
+    update();
+  });
+</script>
+
+<style>
+  .sb {
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+  .sb__badge {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--ivory);
+    color: #9c7a2c;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .sb__head h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    margin: 0.8rem 0 0.3rem;
+  }
+  .sb__head p {
+    color: var(--muted);
+  }
+  .sb__steps {
+    display: grid;
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+  }
+  .sb__step {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .sb__step legend {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink);
+    margin-bottom: 0.55rem;
+  }
+  .sb__opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .sb__opt input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sb__opt span {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .sb__opt span:hover {
+    border-color: var(--navy);
+  }
+  .sb__opt input:checked + span {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .sb__opt input:focus-visible + span {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .sb__out {
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .sb__summary {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 12px;
+    background: var(--ivory);
+  }
+  .sb__summary-label {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9c7a2c;
+    font-weight: 600;
+  }
+  .sb__summary-text {
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+</style>

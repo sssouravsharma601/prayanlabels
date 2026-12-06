@@ -101,6 +101,8 @@ import { products } from '../data/products';
       const opt = [...select.options].find((o) => o.dataset.slug === want || o.value === want);
       if (opt) select.value = opt.value;
     }
+    const spec = new URLSearchParams(location.search).get('spec');
+    if (spec) (form.querySelector('textarea[name=message]') as HTMLTextAreaElement).value = `Spec: ${spec.split(' · ').join(', ')}\n`;
     (form.querySelector('#qf-page') as HTMLInputElement).value = location.pathname + location.search;
 
     const summary = (fd: FormData) => {
