@@ -1,0 +1,62 @@
+---
+interface Props {
+  light?: boolean;
+}
+const { light = false } = Astro.props;
+---
+
+<a href="/" class:list={['logo', { 'logo--light': light }]} aria-label="Prayan Labels & Craft, home">
+  <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="10" fill="#0e1b2c"></rect>
+    <path d="M12 9h12l6 6v16H12z" fill="none" stroke="#c9a24a" stroke-width="2"></path>
+    <circle cx="23.5" cy="15.5" r="2" fill="#c9a24a"></circle>
+    <path d="M16 22h10M16 26h7" stroke="#e7d3a0" stroke-width="1.6" stroke-linecap="round"></path>
+  </svg>
+  <span class="logo__text">
+    <span class="logo__name">Prayan</span>
+    <span class="logo__sub">Labels &amp; Craft</span>
+  </span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .logo__mark {
+    width: 40px;
+    height: 40px;
+    flex: none;
+  }
+  .logo__text {
+    display: grid;
+    line-height: 1;
+  }
+  .logo__name {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .logo__sub {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #9c7a2c;
+    margin-top: 0.3rem;
+  }
+  .logo--light {
+    color: #fff;
+  }
+  .logo--light .logo__mark {
+    outline: 1px solid rgb(201 162 74 / 45%);
+    border-radius: 10px;
+  }
+  .logo--light .logo__sub {
+    color: var(--gold-soft);
+  }
+</style>

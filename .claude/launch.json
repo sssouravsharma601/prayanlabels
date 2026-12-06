@@ -4,7 +4,12 @@
     {
       "name": "prayanlabels",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "-p", "4200", "."],
+      "runtimeArgs": [
+        "astro",
+        "dev",
+        "--port",
+        "4200"
+      ],
       "port": 4200
     }
   ]

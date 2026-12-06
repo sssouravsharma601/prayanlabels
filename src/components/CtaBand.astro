@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+interface Props {
+  title?: string;
+  text?: string;
+  product?: string;
+}
+const {
+  title = 'Send us your logo. Get a sample in 48 hours.',
+  text = 'Share your artwork, product and quantity. We reply with a quote within 24 hours, usually much sooner.',
+  product,
+} = Astro.props;
+const quoteHref = product ? `/contact?product=${encodeURIComponent(product)}#quote` : '/contact#quote';
+const wa = waLink(product ? `Hello, I would like a quote for ${product}.` : 'Hello, I would like a quote for labels / tags.');
+---
+
+<section class="cta">
+  <div class="wrap cta__in" data-reveal>
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--gold" href={quoteHref}>Request a quote <Icon name="arrow" /></a>
+      <a class="btn btn--ghost-light" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .cta__in {
+    display: grid;
+    grid-template-columns: 1.4fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(2rem, 5vw, 3.75rem);
+    border-radius: 28px;
+    color: #c9d3e3;
+    background:
+      radial-gradient(80% 140% at 100% 0%, rgb(201 162 74 / 28%), transparent 60%),
+      radial-gradient(60% 120% at 0% 100%, rgb(36 73 124 / 80%), transparent 60%),
+      var(--ink);
+  }
+  h2 {
+    color: #fff;
+    font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+    margin-bottom: 0.6rem;
+  }
+  p {
+    margin: 0;
+    max-width: 52ch;
+  }
+  @media (max-width: 860px) {
+    .cta__in {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

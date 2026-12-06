@@ -1,0 +1,283 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, site } from '../data/site';
+import { products } from '../data/products';
+
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header class="hdr" id="hdr">
+  <div class="topbar">
+    <div class="wrap topbar__in">
+      <span>Manufacturer of latkans, wash care &amp; woven labels · Ludhiana, Punjab</span>
+      <span class="topbar__right">
+        <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+        <span aria-hidden="true">·</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </span>
+    </div>
+  </div>
+  <div class="wrap hdr__in">
+    <Logo />
+    <nav class="hdr__nav" aria-label="Main">
+      <div class="dd">
+        <a href="/products" class:list={['hdr__link', { active: isActive('/products') }]} aria-current={isActive('/products') ? 'page' : undefined}>Products</a>
+        <div class="dd__panel">
+          {products.map((p) => (
+            <a href={`/products/${p.slug}`} class="dd__item">
+              <strong>{p.name}</strong>
+              <span>{p.summary}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      {nav.slice(1).map((n) => (
+        <a href={n.href} class:list={['hdr__link', { active: isActive(n.href) }]} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+      ))}
+    </nav>
+    <div class="hdr__cta">
+      <a class="btn btn--gold btn--sm" href="/contact#quote">Get a quote</a>
+      <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <div class="wrap">
+      <p class="mnav__label">Products</p>
+      {products.map((p) => <a href={`/products/${p.slug}`} class="mnav__sub">{p.name}</a>)}
+      <hr />
+      {nav.map((n) => <a href={n.href} class="mnav__main">{n.label}</a>)}
+      <div class="mnav__actions">
+        <a class="btn btn--gold" href="/contact#quote">Get a quote</a>
+        <a class="btn btn--ghost" href={`tel:${site.phone}`}><Icon name="phone" /> Call {site.phoneDisplay}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.hdr__burger');
+  const panel = document.getElementById('mnav');
+  const hdr = document.getElementById('hdr');
+  if (btn && panel) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.hidden = !open;
+      document.documentElement.classList.toggle('nav-open', open);
+    };
+    btn.addEventListener('click', () => set(panel.hidden));
+    panel.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) set(false);
+    });
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
+  }
+  const onScroll = () => hdr?.classList.toggle('hdr--scrolled', window.scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 253 249 / 88%);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .hdr--scrolled {
+    border-color: var(--line);
+    box-shadow: 0 6px 24px -18px rgb(14 27 44 / 40%);
+  }
+  .topbar {
+    background: var(--ink);
+    color: #aab6c8;
+    font-size: 0.8rem;
+  }
+  .topbar__in {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.45rem;
+  }
+  .topbar a {
+    color: #e7d3a0;
+    text-decoration: none;
+  }
+  .topbar__right {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .hdr__in {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .hdr__nav {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+  }
+  .hdr__link {
+    position: relative;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.97rem;
+  }
+  .hdr__link:hover,
+  .hdr__link.active {
+    background: var(--ivory);
+    color: var(--ink);
+  }
+  .hdr__cta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hdr__burger {
+    display: none;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .dd {
+    position: relative;
+  }
+  .dd__panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: -1rem;
+    width: 620px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: 0.18s ease;
+  }
+  .dd__panel::before {
+    content: '';
+    position: absolute;
+    inset: -12px 0 auto;
+    height: 12px;
+  }
+  .dd:hover .dd__panel,
+  .dd:focus-within .dd__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .dd__item {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .dd__item:hover {
+    background: var(--ivory);
+  }
+  .dd__item strong {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+  .dd__item span {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .mnav {
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding-block: 1rem 2rem;
+  }
+  .mnav__label {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9c7a2c;
+    font-weight: 600;
+    margin: 0.25rem 0 0.5rem;
+  }
+  .mnav a {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .mnav__sub {
+    padding: 0.5rem 0;
+    color: var(--text) !important;
+  }
+  .mnav__main {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    padding: 0.4rem 0;
+  }
+  .mnav hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 1rem 0;
+  }
+  .mnav__actions {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+  .mnav__actions .btn {
+    display: flex;
+  }
+
+  @media (max-width: 960px) {
+    .hdr__nav,
+    .topbar {
+      display: none;
+    }
+    .hdr__burger {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 420px) {
+    .hdr__cta .btn {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  html.nav-open {
+    overflow: hidden;
+  }
+  html.nav-open .mbar {
+    display: none !important;
+  }
+</style>

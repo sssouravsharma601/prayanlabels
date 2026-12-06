@@ -1,0 +1,243 @@
+---
+import type { ArtKind } from '../data/products';
+
+interface Props {
+  kind: ArtKind;
+  label?: string;
+  class?: string;
+}
+const { kind, label, class: cls = '' } = Astro.props;
+// Unique ids per instance so several SVGs can share one page.
+const id = `a${Math.random().toString(36).slice(2, 8)}`;
+const bars = [2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2];
+let x = 0;
+const barcode = bars.map((w, i) => {
+  const r = { x, w, on: i % 2 === 0 };
+  x += w + 1;
+  return r;
+});
+---
+
+<svg
+  class={`art ${cls}`}
+  viewBox="0 0 400 300"
+  role="img"
+  aria-label={label ?? `${kind} illustration`}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <filter id={`${id}s`} x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0e1b2c" flood-opacity=".22"></feDropShadow>
+    </filter>
+    <linearGradient id={`${id}k`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8bf95"></stop>
+      <stop offset="1" stop-color="#c3a173"></stop>
+    </linearGradient>
+    <linearGradient id={`${id}n`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173a6b"></stop>
+      <stop offset="1" stop-color="#0e1f3a"></stop>
+    </linearGradient>
+    <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1d892"></stop>
+      <stop offset=".5" stop-color="#c9a24a"></stop>
+      <stop offset="1" stop-color="#9c7a2c"></stop>
+    </linearGradient>
+    <linearGradient id={`${id}w`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"></stop>
+      <stop offset="1" stop-color="#eeeae2"></stop>
+    </linearGradient>
+    <pattern id={`${id}p`} width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="transparent"></rect>
+      <path d="M0 1h4M0 3h4" stroke="#ffffff" stroke-opacity=".07" stroke-width="1"></path>
+      <path d="M1 0v4" stroke="#000000" stroke-opacity=".08" stroke-width=".6"></path>
+    </pattern>
+  </defs>
+
+  {kind === 'latkan' && (
+    <g>
+      <path d="M200 18 C 140 26, 120 64, 132 90" fill="none" stroke="#7a5a2b" stroke-width="2" stroke-linecap="round" />
+      <path d="M200 18 C 250 32, 262 74, 238 98" fill="none" stroke="#7a5a2b" stroke-width="2" stroke-linecap="round" />
+      <g filter={`url(#${id}s)`} transform="translate(-34 6) rotate(-10 170 170)">
+        <path d="M118 96 l18 -18 h72 l18 18 v176 a6 6 0 0 1 -6 6 h-96 a6 6 0 0 1 -6 -6z" fill={`url(#${id}k)`} />
+        <circle cx="172" cy="96" r="6" fill="#f6efe2" stroke="#8c6a38" stroke-width="2" />
+        <text x="172" y="150" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="22" fill="#3b2a12" letter-spacing="2">MAISON</text>
+        <path d="M140 162 h64" stroke="#3b2a12" stroke-opacity=".4" />
+        <text x="172" y="182" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="8" fill="#3b2a12" letter-spacing="2.5">HANDCRAFTED</text>
+      </g>
+      <g filter={`url(#${id}s)`} transform="rotate(7 240 180)">
+        <path d="M188 112 l18 -18 h72 l18 18 v176 a6 6 0 0 1 -6 6 h-96 a6 6 0 0 1 -6 -6z" fill={`url(#${id}n)`} />
+        <circle cx="242" cy="112" r="6" fill="#f6efe2" stroke={`url(#${id}g)`} stroke-width="2" />
+        <text x="242" y="160" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="20" fill={`url(#${id}g)`} letter-spacing="2">MAISON</text>
+        <text x="206" y="196" font-family="Inter Variable, sans-serif" font-size="8" fill="#c9d3e3" letter-spacing="1.5">SIZE  M</text>
+        <text x="206" y="212" font-family="Inter Variable, sans-serif" font-size="8" fill="#c9d3e3" letter-spacing="1.5">STYLE  KR-2041</text>
+        <text x="206" y="240" font-family="Fraunces Variable, Georgia, serif" font-size="18" fill="#ffffff">₹ 2,499</text>
+        <rect x="204" y="252" width="76" height="26" rx="2" fill="#ffffff" />
+        <g transform="translate(209 256)">
+          {barcode.map((b) => b.on && <rect x={b.x * 1.25} width={b.w * 1.1} height="18" fill="#0e1b2c" />)}
+        </g>
+      </g>
+      <circle cx="200" cy="18" r="7" fill={`url(#${id}g)`} />
+    </g>
+  )}
+
+  {kind === 'woven' && (
+    <g>
+      <g filter={`url(#${id}s)`} transform="rotate(-6 200 150)">
+        <rect x="70" y="96" width="260" height="96" rx="3" fill={`url(#${id}n)`} />
+        <rect x="70" y="96" width="260" height="96" rx="3" fill={`url(#${id}p)`} />
+        <path d="M86 96v96M314 96v96" stroke="#ffffff" stroke-opacity=".25" stroke-dasharray="3 3" />
+        <text x="200" y="146" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="30" fill={`url(#${id}g)`} letter-spacing="5">MAISON</text>
+        <text x="200" y="168" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="9" fill="#d7c08a" letter-spacing="4">EST. 2014 · NEW DELHI</text>
+      </g>
+      <g filter={`url(#${id}s)`} transform="rotate(5 220 230)">
+        <rect x="140" y="206" width="170" height="52" rx="2" fill="#f4efe6" />
+        <rect x="140" y="206" width="170" height="52" rx="2" fill={`url(#${id}p)`} />
+        <path d="M140 232h170" stroke="#0e1b2c" stroke-opacity=".12" />
+        <text x="225" y="228" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="14" fill="#173a6b" letter-spacing="3">atelier</text>
+        <text x="225" y="250" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="8" fill="#173a6b" letter-spacing="3">MADE IN INDIA</text>
+      </g>
+    </g>
+  )}
+
+  {kind === 'hangtag' && (
+    <g>
+      <path d="M200 14 C 220 40, 180 60, 200 86" fill="none" stroke="#1b2430" stroke-width="2" />
+      <g filter={`url(#${id}s)`} transform="rotate(4 200 180)">
+        <path d="M150 84 h100 l22 22 v170 h-144 v-170z" fill="#f6f1e7" />
+        <circle cx="200" cy="104" r="7" fill="none" stroke={`url(#${id}g)`} stroke-width="3" />
+        <circle cx="200" cy="104" r="4" fill="#e9e2d4" />
+        <circle cx="200" cy="164" r="26" fill="none" stroke={`url(#${id}g)`} stroke-width="1.5" />
+        <text x="200" y="172" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="22" fill={`url(#${id}g)`}>M</text>
+        <text x="200" y="218" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="18" fill="#1b2430" letter-spacing="4">MAISON</text>
+        <text x="200" y="236" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="7.5" fill="#5b6573" letter-spacing="3">CONSCIOUSLY MADE</text>
+        <path d="M160 254 h80" stroke={`url(#${id}g)`} />
+      </g>
+      <g filter={`url(#${id}s)`} transform="rotate(-14 110 190)">
+        <path d="M70 120 h70 l14 14 v120 h-98 v-120z" fill={`url(#${id}k)`} />
+        <circle cx="105" cy="136" r="5" fill="#f6efe2" />
+        <text x="105" y="196" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="15" fill="#3b2a12" letter-spacing="2">kora</text>
+      </g>
+      <g filter={`url(#${id}s)`} transform="rotate(12 300 200)">
+        <path d="M262 132 h70 l14 14 v120 h-98 v-120z" fill={`url(#${id}n)`} />
+        <circle cx="297" cy="148" r="5" fill="#f6efe2" />
+        <text x="297" y="206" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="15" fill={`url(#${id}g)`} letter-spacing="2">NOOR</text>
+      </g>
+    </g>
+  )}
+
+  {kind === 'washcare' && (
+    <g>
+      <g filter={`url(#${id}s)`} transform="rotate(-4 200 150)">
+        <rect x="148" y="20" width="104" height="262" rx="2" fill={`url(#${id}w)`} />
+        <path d="M148 30h104M148 272h104" stroke="#0e1b2c" stroke-opacity=".12" stroke-dasharray="2 2" />
+        <text x="200" y="58" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="15" fill="#173a6b" letter-spacing="3">MAISON</text>
+        <text x="200" y="86" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="8" fill="#1b2430" letter-spacing="1">100% COTTON</text>
+        <text x="200" y="99" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="7" fill="#5b6573" letter-spacing="1">100% सूती</text>
+        <g fill="none" stroke="#1b2430" stroke-width="1.6" stroke-linejoin="round" transform="translate(162 116)">
+          <path d="M2 4 l3 14 h22 l3 -14" /><path d="M0 4 c4 -3 8 3 12 0 s8 3 12 0 s6 2 8 0" />
+          <text x="16" y="15" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="7" stroke="none" fill="#1b2430">30</text>
+          <path d="M44 18 l12 -16 l12 16z" /><path d="M48 2 l16 16M64 2 l-16 16" />
+        </g>
+        <g fill="none" stroke="#1b2430" stroke-width="1.6" stroke-linejoin="round" transform="translate(162 146)">
+          <path d="M3 16 h24 l-3 -10 h-14 c-4 0 -6 4 -7 10z" /><circle cx="16" cy="11" r="1.4" fill="#1b2430" />
+          <rect x="44" y="0" width="22" height="20" /><circle cx="55" cy="10" r="7" />
+        </g>
+        <g fill="none" stroke="#1b2430" stroke-width="1.6" transform="translate(162 176)">
+          <circle cx="15" cy="10" r="9" /><text x="15" y="13.5" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="9" stroke="none" fill="#1b2430">P</text>
+          <circle cx="55" cy="10" r="9" /><path d="M48 3 l14 14M62 3 l-14 14" />
+        </g>
+        <text x="200" y="226" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="7" fill="#5b6573" letter-spacing="1">WASH DARK COLOURS</text>
+        <text x="200" y="237" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="7" fill="#5b6573" letter-spacing="1">SEPARATELY</text>
+        <text x="200" y="258" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="7.5" fill="#1b2430" letter-spacing="1.5">MADE IN INDIA</text>
+      </g>
+      <g filter={`url(#${id}s)`} transform="rotate(8 300 170)">
+        <rect x="270" y="60" width="64" height="190" rx="2" fill="#f2ece0" />
+        <text x="302" y="96" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="7" fill="#5b6573" letter-spacing="1">M · 38</text>
+        <path d="M282 110 h40 M282 122 h32 M282 134 h36" stroke="#5b6573" stroke-opacity=".5" />
+      </g>
+    </g>
+  )}
+
+  {kind === 'heat' && (
+    <g>
+      <g filter={`url(#${id}s)`}>
+        <path d="M40 300 V96 l70 -42 h50 c8 24 26 36 40 36 s32 -12 40 -36 h50 l70 42 V300z" fill="#f7f4ee" />
+        <path d="M160 54 c8 24 26 36 40 36 s32 -12 40 -36" fill="none" stroke="#e4ddd0" stroke-width="10" />
+      </g>
+      <g transform="translate(200 158)" text-anchor="middle">
+        <text y="0" font-family="Fraunces Variable, Georgia, serif" font-size="26" fill="#173a6b" letter-spacing="5">MAISON</text>
+        <text y="22" font-family="Inter Variable, sans-serif" font-size="9" fill="#173a6b" letter-spacing="3">ATHLEISURE</text>
+        <rect x="-18" y="36" width="36" height="28" rx="3" fill="none" stroke="#173a6b" stroke-width="1.5" />
+        <text y="56" font-family="Inter Variable, sans-serif" font-size="14" font-weight="600" fill="#173a6b">M</text>
+        <text y="84" font-family="Inter Variable, sans-serif" font-size="7.5" fill="#5b6573" letter-spacing="1.5">100% COTTON · MADE IN INDIA</text>
+      </g>
+      <circle cx="320" cy="244" r="30" fill={`url(#${id}g)`} opacity=".92" />
+      <text x="320" y="241" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="9" font-weight="600" fill="#2a1e05">NO</text>
+      <text x="320" y="253" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="9" font-weight="600" fill="#2a1e05">TAG</text>
+    </g>
+  )}
+
+  {kind === 'printed' && (
+    <g>
+      <g filter={`url(#${id}s)`}>
+        <circle cx="96" cy="170" r="64" fill="#f6f1e7" />
+        <circle cx="96" cy="170" r="22" fill="#e1d8c6" />
+        <circle cx="96" cy="170" r="14" fill="#cbbfa7" />
+        <path d="M96 106 H360 V234 H96" fill="#f6f1e7" />
+      </g>
+      {[0, 1, 2].map((i) => (
+        <g transform={`translate(${152 + i * 76} 120)`}>
+          <rect width="66" height="100" rx="6" fill="#ffffff" stroke="#e4ddd0" />
+          <rect x="6" y="6" width="54" height="22" rx="3" fill={i === 1 ? `url(#${id}g)` : `url(#${id}n)`} />
+          <text x="33" y="21" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="10" fill={i === 1 ? '#2a1e05' : '#ffffff'} letter-spacing="1.5">MAISON</text>
+          <text x="33" y="48" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="14" fill="#1b2430">₹{[799, 1299, 499][i]}</text>
+          <g transform="translate(9 58)">
+            {barcode.map((b) => b.on && <rect x={b.x * 0.92} width={b.w * 0.8} height="24" fill="#1b2430" />)}
+          </g>
+          <text x="33" y="93" text-anchor="middle" font-family="Inter Variable, sans-serif" font-size="5.5" fill="#5b6573" letter-spacing="1">8 901234 5678{i}</text>
+        </g>
+      ))}
+    </g>
+  )}
+
+  {kind === 'craft' && (
+    <g>
+      <path d="M150 20 C 120 60, 180 70, 150 110" fill="none" stroke="#173a6b" stroke-width="3" />
+      <g filter={`url(#${id}s)`}>
+        <path d="M134 108 h32 l6 26 h-44z" fill={`url(#${id}g)`} />
+        <rect x="126" y="132" width="48" height="10" rx="2" fill="#9c7a2c" />
+        {Array.from({ length: 15 }, (_, i) => (
+          <path
+            d={`M${130 + i * 2.9} 142 C ${128 + i * 3} 190, ${118 + i * 4.3} 220, ${116 + i * 4.6} 266`}
+            fill="none"
+            stroke={i % 3 === 0 ? '#0e1f3a' : '#173a6b'}
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        ))}
+        <rect x="124" y="176" width="54" height="7" rx="2" fill={`url(#${id}g)`} />
+      </g>
+      <path d="M262 30 C 240 70, 290 80, 262 116" fill="none" stroke="#9c7a2c" stroke-width="3" />
+      <g filter={`url(#${id}s)`}>
+        <circle cx="262" cy="150" r="36" fill="#c45a3c" />
+        {Array.from({ length: 22 }, (_, i) => {
+          const a = (i / 22) * Math.PI * 2;
+          return <path d={`M${262 + Math.cos(a) * 18} ${150 + Math.sin(a) * 18} L${262 + Math.cos(a) * 38} ${150 + Math.sin(a) * 38}`} stroke="#9e3f26" stroke-width="2" stroke-linecap="round" />;
+        })}
+      </g>
+      <g filter={`url(#${id}s)`} transform="translate(300 220)">
+        <ellipse rx="44" ry="18" fill="none" stroke="#d8bf95" stroke-width="5" />
+        <ellipse rx="34" ry="12" fill="none" stroke="#c3a173" stroke-width="5" />
+        <ellipse rx="24" ry="7" fill="none" stroke="#d8bf95" stroke-width="5" />
+      </g>
+    </g>
+  )}
+</svg>
+
+<style>
+  .art {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

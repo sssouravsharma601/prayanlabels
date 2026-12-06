@@ -1,0 +1,105 @@
+---
+import ProductArt from './ProductArt.astro';
+import Icon from './Icon.astro';
+import type { Product } from '../data/products';
+
+interface Props {
+  product: Product;
+  large?: boolean;
+  dark?: boolean;
+}
+const { product: p, large = false, dark = false } = Astro.props;
+---
+
+<article class:list={['pc', { 'pc--lg': large }]} data-reveal>
+  <a href={`/products/${p.slug}`} class="pc__link" aria-label={`${p.name}: view details`}></a>
+  <div class:list={['art-tile', { 'art-tile--ink': dark }]}>
+    <ProductArt kind={p.art} label={`Illustration of ${p.name.toLowerCase()}`} />
+  </div>
+  <div class="pc__body">
+    <span class="pc__kicker">{p.kicker}</span>
+    <h3>{p.name}</h3>
+    <p>{p.summary}</p>
+    <div class="pc__foot">
+      <span class="pc__spec">{p.card}</span>
+      <span class="pc__go" aria-hidden="true"><Icon name="arrow" size={18} /></span>
+    </div>
+  </div>
+</article>
+
+<style>
+  .pc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 0.6rem;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .pc:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .pc__link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .pc__body {
+    padding: 1.1rem 0.9rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .pc__kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9c7a2c;
+    font-weight: 600;
+  }
+  h3 {
+    margin: 0.35rem 0 0.4rem;
+    font-size: 1.45rem;
+  }
+  .pc--lg h3 {
+    font-size: 1.75rem;
+  }
+  p {
+    color: var(--muted);
+    font-size: 0.97rem;
+    flex: 1;
+  }
+  .pc__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.85rem;
+  }
+  .pc__spec {
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .pc__go {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--ivory);
+    color: var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+  .pc:hover .pc__go {
+    background: var(--ink);
+    color: #fff;
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { products } from '../data/products';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // clean path, e.g. "/" or "/products/latkans"
+  schema?: Record<string, unknown>[];
+  breadcrumbs?: { name: string; path: string }[];
+}
+const { title, description, path, schema = [], breadcrumbs } = Astro.props;
+const canonical = new URL(path, site.url).href.replace(/\/$/, path === '/' ? '/' : '');
+const ogImage = new URL('/og.png', site.url).href;
+
+const business = {
+  '@type': ['LocalBusiness', 'Manufacturer'],
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  description: 'Manufacturer of latkans, wash care labels, woven brand labels, hang tags and garment accessories in Ludhiana, India.',
+  url: site.url,
+  telephone: site.phone,
+  email: site.email,
+  image: ogImage,
+  logo: `${site.url}/favicon.svg`,
+  priceRange: '₹₹',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: site.hours.open,
+    closes: site.hours.close,
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: site.phone,
+    contactType: 'sales',
+    availableLanguage: ['English', 'Hindi', 'Punjabi'],
+  },
+  areaServed: 'IN',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Labels & garment accessories',
+    itemListElement: products.map((p) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Product', name: p.name, description: p.summary, url: `${site.url}/products/${p.slug}` },
+    })),
+  },
+};
+
+const graph: Record<string, unknown>[] = [
+  business,
+  { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, inLanguage: 'en-IN', publisher: { '@id': `${site.url}/#business` } },
+  ...schema,
+];
+if (breadcrumbs) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumbs].map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      item: new URL(b.path, site.url).href,
+    })),
+  });
+}
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={path === "/404" ? "noindex" : "index, follow, max-image-preview:large"} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0e1b2c" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={jsonld} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const els = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('in'));
+      }
+    </script>
+  </body>
+</html>

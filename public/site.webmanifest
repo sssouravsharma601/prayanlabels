@@ -1,0 +1,10 @@
+{
+  "name": "Prayan Labels & Craft",
+  "short_name": "Prayan Labels",
+  "description": "Manufacturer of latkans, wash care labels, woven labels and hang tags, Ludhiana",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fffdf9",
+  "theme_color": "#0e1b2c",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

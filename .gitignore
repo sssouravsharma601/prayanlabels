@@ -18,3 +18,8 @@ Thumbs.db
 
 # graphify knowledge graph (generated artifact — local dev tool only)
 graphify-out/
+
+# Astro
+node_modules/
+dist/
+.astro/
