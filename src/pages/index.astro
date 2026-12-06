@@ -1,0 +1,436 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductArt from '../components/ProductArt.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../data/site';
+import { products, coreSlugs } from '../data/products';
+
+const core = products.filter((p) => coreSlugs.includes(p.slug));
+const more = products.filter((p) => !coreSlugs.includes(p.slug));
+
+const why = [
+  { icon: 'factory', title: '100% in-house', text: 'Looms, printing, die-cutting, finishing and packing under one roof in Ludhiana. No middlemen, one point of accountability.' },
+  { icon: 'sample', title: 'Sample before bulk', text: 'A physical sample within 48 hours of artwork approval. What you sign off is exactly what you receive.' },
+  { icon: 'shield', title: 'Checked every batch', text: 'In-line checks during production and a manual QC before every dispatch, so colours and sizes stay consistent.' },
+  { icon: 'chat', title: 'Real people on WhatsApp', text: 'Share artwork, approve proofs and track orders with the team that actually makes them.' },
+] as const;
+
+const industries = [
+  { title: 'Ethnic & bridal wear', text: 'Latkans, woven labels and care labels for lehengas, sarees and kurtas.' },
+  { title: 'Fashion & western wear', text: 'Neck labels, hang tags and printed tags for shirts, tees and casuals.' },
+  { title: 'Denim & workwear', text: 'Woven patches, back-pocket tags and durable taffeta labels.' },
+  { title: 'Kids & infant wear', text: 'Soft heat-transfer and non-irritant woven labels for delicate skin.' },
+  { title: 'Export houses', text: 'Multi-language care labels and buyer-specified compliance tags.' },
+  { title: 'Home textiles', text: 'Care labels, brand tags and loops for bedsheets, curtains and cushions.' },
+];
+
+const steps = [
+  { title: 'Share your requirement', text: 'Send your logo, product, size and quantity on WhatsApp or the quote form.' },
+  { title: 'Approve a sample', text: 'Digital proof the same day, physical sample within 48 hours.' },
+  { title: 'Production & QC', text: 'Bulk run starts after approval, with checks at every stage.' },
+  { title: 'Dispatch PAN India', text: 'Same-day dispatch for ready orders before 3 PM, with tracking.' },
+];
+---
+
+<Base
+  title="Latkan, Wash Care & Woven Label Manufacturer in Ludhiana | Prayan Labels & Craft"
+  description="Prayan Labels & Craft manufactures latkans (printed price & brand tags), wash care labels, woven neck labels and hang tags in Ludhiana. 48-hour samples, PAN India delivery."
+  path="/"
+>
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <span class="eyebrow">Label &amp; tag manufacturer · Ludhiana</span>
+        <h1>The labels and tags that make your garments look <em>branded.</em></h1>
+        <p class="lede">
+          Latkans, wash care labels and woven neck labels, made in-house for apparel brands, boutiques and exporters across
+          India. Sample in 48 hours, delivered PAN India.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--gold" href="/contact#quote">Get a free quote <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href={waLink('Hello, I would like a quote for labels / tags.')} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+        </div>
+        <dl class="stats">
+          {site.stats.map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__main art-tile">
+          <ProductArt kind="latkan" />
+        </div>
+        <div class="hero__float hero__float--a art-tile art-tile--ink">
+          <ProductArt kind="woven" />
+        </div>
+        <div class="hero__float hero__float--b art-tile">
+          <ProductArt kind="washcare" />
+        </div>
+        <div class="hero__badge">
+          <strong>48h</strong>
+          <span>Physical sample</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="What we make">
+    <div class="wrap strip__in">
+      {products.map((p) => <a href={`/products/${p.slug}`}>{p.name}</a>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Our core range</span>
+        <h2>Everything that goes on a new garment, from the neck label to the price tag.</h2>
+        <p class="lede">Made to your artwork on our own machines, with a sample for approval before every bulk order.</p>
+      </div>
+      <div class="grid grid--3">
+        {core.map((p, i) => <ProductCard product={p} large dark={i === 2} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow">Also made in-house</span>
+          <h2>Finishing touches</h2>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="/products">See full catalogue <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--4">
+        {more.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why brands work with us</span>
+        <h2>Built for brands that notice the details.</h2>
+      </div>
+      <div class="grid grid--4 why">
+        {why.map((w) => (
+          <div class="why__item" data-reveal>
+            <span class="why__icon"><Icon name={w.icon} size={22} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">Who we serve</span>
+        <h2>Trusted across every apparel segment.</h2>
+        <p class="lede">From small boutique labels to high-volume export houses, we size the order and the finish to your business.</p>
+        <a class="btn btn--ghost btn--sm" href="/about">About Prayan <Icon name="arrow" /></a>
+      </div>
+      <div class="ind">
+        {industries.map((i) => (
+          <div class="ind__item" data-reveal>
+            <h3>{i.title}</h3>
+            <p>{i.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">How ordering works</span>
+        <h2>From your logo to your doorstep in four steps.</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li data-reveal>
+            <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 80% at 85% 20%, #efe4cd 0%, transparent 70%),
+      radial-gradient(40% 50% at 5% 90%, #f2ece1 0%, transparent 70%),
+      var(--paper);
+  }
+  .hero__in {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 7vw, 6rem);
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--navy);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  }
+  .hero .lede {
+    margin-bottom: 2rem;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: 2.25rem;
+    margin: 2.75rem 0 0;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .stats dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stats dt {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  .hero__visual {
+    position: relative;
+    aspect-ratio: 1 / 1;
+  }
+  .hero__main {
+    position: absolute;
+    inset: 6% 8% 10% 4%;
+    aspect-ratio: auto;
+    border-radius: 32px;
+    box-shadow: var(--shadow-lg);
+  }
+  .hero__float {
+    position: absolute;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    border: 6px solid #fff;
+    animation: float 7s ease-in-out infinite;
+  }
+  .hero__float--a {
+    width: 46%;
+    right: 0;
+    bottom: 0;
+  }
+  .hero__float--b {
+    width: 30%;
+    left: -2%;
+    bottom: 2%;
+    animation-delay: -3s;
+  }
+  .hero__badge {
+    position: absolute;
+    top: 0;
+    right: 2%;
+    display: grid;
+    padding: 0.9rem 1.2rem;
+    border-radius: 18px;
+    background: var(--ink);
+    color: #c9d3e3;
+    box-shadow: var(--shadow-lg);
+    font-size: 0.8rem;
+  }
+  .hero__badge strong {
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    font-weight: 500;
+    color: var(--gold-soft);
+    line-height: 1;
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .strip {
+    background: var(--ink);
+  }
+  .strip__in {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.6rem;
+    padding-block: 1.1rem;
+  }
+  .strip a {
+    color: #c9d3e3;
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .strip a:hover {
+    color: var(--gold-soft);
+  }
+
+  .split {
+    max-width: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .split h2 {
+    margin: 0;
+  }
+
+  .why__item {
+    padding: 1.75rem;
+    border-radius: var(--radius-lg);
+    background: rgb(255 255 255 / 4%);
+    border: 1px solid rgb(255 255 255 / 9%);
+  }
+  .why__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgb(201 162 74 / 16%);
+    color: var(--gold-soft);
+    margin-bottom: 1.2rem;
+  }
+  .why h3 {
+    font-size: 1.3rem;
+  }
+  .why p {
+    margin: 0;
+    font-size: 0.96rem;
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .two > div:first-child {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  .ind {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .ind__item {
+    background: #fff;
+    padding: 1.75rem;
+  }
+  .ind h3 {
+    font-size: 1.2rem;
+  }
+  .ind p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    counter-reset: s;
+  }
+  .steps li {
+    position: relative;
+    padding: 1.75rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .steps__n {
+    display: block;
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .steps h3 {
+    font-size: 1.2rem;
+  }
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 960px) {
+    .hero__in,
+    .two {
+      grid-template-columns: 1fr;
+    }
+    .two > div:first-child {
+      position: static;
+    }
+    .hero__visual {
+      max-width: 560px;
+      width: 100%;
+      margin-inline: auto;
+    }
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .stats {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .ind,
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .strip__in {
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .strip a {
+      white-space: nowrap;
+    }
+  }
+</style>

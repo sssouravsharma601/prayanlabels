@@ -1,0 +1,84 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  crumbs?: { name: string; href: string }[];
+}
+const { eyebrow, title, lede, crumbs = [] } = Astro.props;
+---
+
+<section class="ph">
+  <div class="wrap ph__in">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        {crumbs.map((c, i) =>
+          i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>,
+        )}
+      </nav>
+    )}
+    <div class="ph__grid">
+      <div>
+        <span class="eyebrow">{eyebrow}</span>
+        <h1>{title}</h1>
+        {lede && <p class="lede">{lede}</p>}
+        <slot name="actions" />
+      </div>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ph {
+    background:
+      radial-gradient(60% 90% at 90% 10%, #efe4cd 0%, transparent 70%),
+      var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .ph__in {
+    padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+  }
+  .ph__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .ph__grid > :only-child {
+    grid-column: 1 / -1;
+    max-width: 820px;
+  }
+  h1 {
+    font-size: clamp(2.3rem, 4.6vw, 3.8rem);
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+  .crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--ink);
+  }
+  .crumbs > * + *::before {
+    content: '/';
+    margin-right: 0.5rem;
+    color: var(--line);
+  }
+  .ph :global(.btn-row) {
+    margin-top: 1.75rem;
+  }
+  @media (max-width: 900px) {
+    .ph__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

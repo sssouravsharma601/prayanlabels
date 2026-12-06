@@ -1,0 +1,178 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProductArt from '../components/ProductArt.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const values = [
+  { icon: 'shield', title: 'Quality above all', text: 'Every batch goes through a pre-production sample sign-off and a final QC. We do not ship anything we would not put on our own garments.' },
+  { icon: 'clock', title: 'Respect for deadlines', text: 'Fashion runs on tight timelines. We plan production carefully and tell you early if anything changes.' },
+  { icon: 'chat', title: 'Long-term relationships', text: 'Most of our clients have been with us for years. We learn your brand, your seasons and your standards.' },
+  { icon: 'factory', title: '100% in-house', text: 'Design, weaving, printing, finishing and packing under one roof, so every order has one point of accountability.' },
+] as const;
+
+const facility = [
+  'Narrow-fabric looms for damask, satin and taffeta woven labels',
+  'Offset and digital printing for latkans, tags and care labels',
+  'Die-cutting, lamination, foiling and UV coating',
+  'Satin and taffeta care label printing',
+  'Heat transfer label production',
+  'Manual final QC and packing on every batch',
+];
+---
+
+<Base
+  title="About Us | Prayan Labels & Craft, Label Manufacturer in Ludhiana"
+  description="Prayan Labels & Craft is an in-house manufacturer of latkans, wash care labels, woven labels and hang tags in Ludhiana, serving 100+ apparel brands across India for over 10 years."
+  path="/about"
+  breadcrumbs={[{ name: 'About', path: '/about' }]}
+>
+  <PageHero
+    eyebrow="About Prayan"
+    title="A decade of making garments look finished."
+    lede="We are a Ludhiana manufacturer of latkans, wash care labels, woven brand labels and garment tags, supplying 100+ brands, boutiques and exporters across India."
+    crumbs={[{ name: 'About', href: '/about' }]}
+  >
+    <div class="ab__art art-tile art-tile--ink">
+      <ProductArt kind="woven" label="Illustration of woven brand labels" />
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap story">
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h2>Started small. Built on quality.</h2>
+      </div>
+      <div class="story__text">
+        <p>
+          Prayan Labels &amp; Craft was founded in Ludhiana with a simple aim: give garment brands direct access to good labels, latkans and
+          tags, without middlemen who add cost and cut corners.
+        </p>
+        <p>
+          Over more than ten years we have built a fully in-house unit that handles woven labels in damask, satin and taffeta, printed
+          latkans and hang tags on kraft, art card and specialty stocks, wash care labels, heat transfer labels and finishing accessories.
+          One roof, one team, one point of accountability.
+        </p>
+        <p>Today we supply 100+ fashion brands, boutiques, exporters and home-textile companies, and every order still gets the same care as our first.</p>
+        <dl class="story__stats">
+          {site.stats.map((s) => (
+            <div>
+              <dd>{s.value}</dd>
+              <dt>{s.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What we stand for</span>
+        <h2>Our values</h2>
+      </div>
+      <div class="grid grid--4">
+        {values.map((v) => (
+          <div class="val card" data-reveal>
+            <span class="val__icon"><Icon name={v.icon} size={22} /></span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap fac">
+      <div class="art-tile fac__art">
+        <ProductArt kind="washcare" label="Illustration of wash care labels" />
+      </div>
+      <div>
+        <span class="eyebrow">Our facility</span>
+        <h2>Every label made under our roof.</h2>
+        <p class="lede">From the first loom thread to the final packing check, we own every step. No subcontracting and no waiting on third parties.</p>
+        <ul class="ticks">{facility.map((f) => <li>{f}</li>)}</ul>
+        <a class="btn" href="/products">Explore products <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Let's make something great together." text="No order is too small to start a conversation. Share your requirement and we'll guide you from there." />
+</Base>
+
+<style>
+  .ab__art,
+  .fac__art {
+    box-shadow: var(--shadow-lg);
+  }
+  .story {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+  .story__text p {
+    font-size: 1.12rem;
+  }
+  .story__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 2.5rem 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .story__stats dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .story__stats dt {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+  .story__stats div {
+    display: flex;
+    flex-direction: column;
+  }
+  .val {
+    padding: 1.75rem;
+  }
+  .val__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--ivory);
+    color: var(--navy);
+    margin-bottom: 1.1rem;
+  }
+  .val p {
+    color: var(--muted);
+    font-size: 0.96rem;
+    margin: 0;
+  }
+  .fac {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .story,
+    .fac {
+      grid-template-columns: 1fr;
+    }
+    .story__stats {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

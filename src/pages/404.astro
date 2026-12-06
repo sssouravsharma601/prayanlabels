@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page not found | Prayan Labels & Craft" description="The page you were looking for could not be found." path="/404">
+  <section class="section">
+    <div class="wrap nf">
+      <span class="eyebrow">404</span>
+      <h1>This page has gone missing.</h1>
+      <p class="lede">It may have moved when we refreshed the site. Try the catalogue or get in touch.</p>
+      <div class="btn-row">
+        <a class="btn" href="/products">Browse products <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href="/contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    max-width: 720px;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+  }
+</style>

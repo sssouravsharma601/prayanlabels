@@ -1,0 +1,172 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, nav, waLink } from '../data/site';
+import { products } from '../data/products';
+const year = new Date().getFullYear();
+---
+
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <Logo light />
+      <p>
+        In-house manufacturer of latkans, wash care labels, woven brand labels and garment tags for apparel brands, boutiques and
+        exporters across India.
+      </p>
+      <address>
+        {site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}
+      </address>
+    </div>
+    <div>
+      <h2 class="ftr__h">Products</h2>
+      <ul>
+        {products.map((p) => <li><a href={`/products/${p.slug}`}>{p.name}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="ftr__h">Company</h2>
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/contact#quote">Request a quote</a></li>
+        <li><a href="/contact#faq">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="ftr__h">Talk to us</h2>
+      <ul class="ftr__contact">
+        <li><a href={`tel:${site.phone}`}><Icon name="phone" size={16} /> {site.phoneDisplay}</a></li>
+        <li><a href={waLink('Hello, I would like to enquire about labels and tags.')} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> WhatsApp</a></li>
+        <li><a href={`mailto:${site.email}`}><Icon name="mail" size={16} /> {site.email}</a></li>
+        <li><span><Icon name="clock" size={16} /> {site.hours.days}, {site.hours.display}</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap ftr__base">
+    <span>© {year} Prayan Labels &amp; Craft. All rights reserved.</span>
+    <span>Label &amp; latkan manufacturer · Ludhiana, Punjab, India</span>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="Quick contact">
+  <a href={`tel:${site.phone}`}><Icon name="phone" /> Call</a>
+  <a href={waLink('Hello, I would like a quote for labels / tags.')} target="_blank" rel="noopener" class="mbar__wa"><Icon name="whatsapp" /> WhatsApp</a>
+  <a href="/contact#quote" class="mbar__q">Get quote</a>
+</div>
+
+<style>
+  .ftr {
+    background: var(--ink);
+    color: #9aa7ba;
+    padding-block: 4.5rem 2rem;
+    font-size: 0.95rem;
+  }
+  .ftr__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.8fr 1.1fr;
+    gap: 2.5rem;
+  }
+  .ftr__brand p {
+    margin: 1.25rem 0 1rem;
+    max-width: 38ch;
+  }
+  address {
+    font-style: normal;
+    color: #c9d3e3;
+  }
+  .ftr__h {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  a,
+  .ftr__contact span {
+    color: #c9d3e3;
+    text-decoration: none;
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  a:hover {
+    color: #fff;
+  }
+  .ftr__base {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-top: 1px solid rgb(255 255 255 / 10%);
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 900px) {
+    .ftr__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .ftr__brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 520px) {
+    .ftr__grid {
+      grid-template-columns: 1fr;
+    }
+    .ftr {
+      padding-bottom: 6rem;
+    }
+  }
+
+  .mbar {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .mbar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1.2fr;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+      background: rgb(255 253 249 / 94%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+    }
+    .mbar a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 46px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .mbar .mbar__wa {
+      background: var(--wa);
+      border-color: var(--wa);
+      color: #fff;
+    }
+    .mbar .mbar__q {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+  }
+</style>

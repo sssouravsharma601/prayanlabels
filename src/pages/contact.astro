@@ -1,0 +1,243 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../data/site';
+
+const faqs = [
+  {
+    q: 'What is the minimum order quantity (MOQ)?',
+    a: 'It depends on the product. Latkans and woven labels start at 500 pieces per design; hang tags, printed tags and heat transfer labels at 1,000. Ask us about smaller trial quantities for new brands.',
+  },
+  { q: 'How quickly can I get a sample?', a: 'Digital proofs usually go out the same day. Physical samples are dispatched within 48 hours of artwork approval.' },
+  {
+    q: 'What format should I send my logo in?',
+    a: 'Vector files (AI, EPS, SVG or PDF) are best. A high-resolution PNG works too, and if you only have a JPG or a photo, our design team will prepare a production-ready file.',
+  },
+  {
+    q: 'Can you match my brand colours?',
+    a: 'Yes. Share a Pantone code or a physical reference and we match thread colours for woven labels and ink colours for printed latkans and tags.',
+  },
+  { q: 'Do you deliver outside India?', a: 'We primarily serve brands across India. For international orders, contact us to discuss shipping and timelines.' },
+  {
+    q: 'What are the payment terms?',
+    a: 'New clients typically pay 50% in advance and 50% before dispatch. Repeat clients with a good order history can discuss credit terms.',
+  },
+];
+
+const schema = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<Base
+  title="Contact & Get a Quote | Prayan Labels & Craft, Ludhiana"
+  description={`Request a quote for latkans, wash care labels, woven labels or hang tags. Call or WhatsApp ${site.phoneDisplay}. Ludhiana, Punjab. Reply within 24 hours.`}
+  path="/contact"
+  schema={schema}
+  breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
+>
+  <PageHero
+    eyebrow="Get a quote"
+    title="Tell us what you need. We'll reply within 24 hours."
+    lede="WhatsApp is the fastest way to share artwork. Or fill in the form and we'll come back with pricing and a sample plan."
+    crumbs={[{ name: 'Contact', href: '/contact' }]}
+  />
+
+  <section class="section" id="quote">
+    <div class="wrap ct">
+      <div class="ct__form">
+        <QuoteForm />
+      </div>
+      <aside class="ct__side">
+        <a class="wa card" href={waLink('Hello, I would like a quote for labels / tags.')} target="_blank" rel="noopener">
+          <span class="wa__icon"><Icon name="whatsapp" size={26} /></span>
+          <span>
+            <strong>Chat on WhatsApp</strong>
+            <span>Fastest reply. Send photos and artwork directly.</span>
+          </span>
+          <Icon name="arrow" />
+        </a>
+        <ul class="info card">
+          <li>
+            <Icon name="phone" />
+            <div><span>Phone</span><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></div>
+          </li>
+          <li>
+            <Icon name="mail" />
+            <div><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+          </li>
+          <li>
+            <Icon name="pin" />
+            <div>
+              <span>Factory</span>
+              <address>
+                {site.name}<br />
+                {site.address.street}<br />
+                {site.address.city}, {site.address.region} {site.address.postalCode}
+              </address>
+              <a href="https://www.google.com/maps/search/?api=1&query=Prayan+Labels+Craft+Kakowal+Road+Ludhiana" target="_blank" rel="noopener">Open in Google Maps</a>
+            </div>
+          </li>
+          <li>
+            <Icon name="clock" />
+            <div><span>Working hours</span>{site.hours.days}, {site.hours.display}<br />Sunday closed</div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--ivory" id="faq">
+    <div class="wrap faq">
+      <div class="section-head">
+        <span class="eyebrow">Common questions</span>
+        <h2>Before you order</h2>
+      </div>
+      <div class="faq__list">
+        {faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ct {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+  .ct__side {
+    display: grid;
+    gap: 1rem;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+  .wa {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.25rem 1.4rem;
+    text-decoration: none;
+    color: var(--text);
+    border-color: #bfe5cc;
+    background: #f1faf4;
+  }
+  .wa strong {
+    display: block;
+    color: var(--ink);
+    font-size: 1.05rem;
+  }
+  .wa span span {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .wa__icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--wa);
+    color: #fff;
+  }
+  .info {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 1.4rem;
+  }
+  .info li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--navy);
+  }
+  .info li:last-child {
+    border: 0;
+  }
+  .info div {
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .info div > span {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.15rem;
+  }
+  address {
+    font-style: normal;
+    margin-bottom: 0.35rem;
+  }
+  .faq {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 3rem;
+  }
+  .faq__list {
+    display: grid;
+    gap: 0.75rem;
+  }
+  details {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 0 1.4rem;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.2rem 2rem 1.2rem 0;
+    font-weight: 600;
+    color: var(--ink);
+    position: relative;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    transition: rotate 0.2s;
+  }
+  details[open] summary::after {
+    rotate: 45deg;
+  }
+  details p {
+    color: var(--muted);
+    padding-bottom: 0.4rem;
+  }
+  @media (max-width: 900px) {
+    .ct,
+    .faq {
+      grid-template-columns: 1fr;
+    }
+    .ct__side {
+      display: contents;
+    }
+    .wa {
+      order: -1;
+    }
+  }
+</style>

@@ -1,9 +1,14 @@
 {
-  // Cloudflare Workers static-asset config for Prayan Labels & Craft
-  // https://developers.cloudflare.com/workers/wrangler/configuration/
+  // Cloudflare Workers static-asset config for Prayan Labels & Craft.
+  // `wrangler deploy` runs the Astro build first, then uploads ./dist only
+  // (the repo root is no longer served, so README/DEPLOY/config files stay private).
   "name": "prayanlabels",
   "compatibility_date": "2026-05-26",
   "observability": { "enabled": true },
-  "assets": { "directory": "." },
-  "compatibility_flags": ["nodejs_compat"]
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
 }
