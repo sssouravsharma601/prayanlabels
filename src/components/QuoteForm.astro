@@ -98,7 +98,10 @@ import { products } from '../data/products';
     const select = form.querySelector<HTMLSelectElement>('#qf-product')!;
     const want = new URLSearchParams(location.search).get('product');
     if (want) {
-      const opt = [...select.options].find((o) => o.dataset.slug === want || o.value === want);
+      // Accept the slug (?product=latkans) or the form name (?product=Latkans), any case.
+      const norm = (v?: string) => (v ?? '').trim().toLowerCase();
+      const key = norm(want);
+      const opt = [...select.options].find((o) => o.value && (norm(o.dataset.slug) === key || norm(o.value) === key || norm(o.text) === key));
       if (opt) select.value = opt.value;
     }
     const spec = new URLSearchParams(location.search).get('spec');
