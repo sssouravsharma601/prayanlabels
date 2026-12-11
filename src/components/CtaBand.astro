@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { waLink } from '../data/site';
+import { products } from '../data/products';
 interface Props {
   title?: string;
   text?: string;
@@ -11,7 +12,11 @@ const {
   text = 'Share your artwork, product and quantity. We reply with a quote within 24 hours, usually much sooner.',
   product,
 } = Astro.props;
-const quoteHref = product ? `/contact?product=${encodeURIComponent(product)}#quote` : '/contact#quote';
+// `product` may be a slug or a form name; quote links always use the slug so every
+// "Get a quote" link on the site points to the same /contact?product=<slug> URL.
+const match = product ? products.find((p) => p.slug === product || p.formName === product) : undefined;
+const quoteParam = match?.slug ?? product;
+const quoteHref = quoteParam ? `/contact?product=${encodeURIComponent(quoteParam)}#quote` : '/contact#quote';
 const wa = waLink(product ? `Hello, I would like a quote for ${product}.` : 'Hello, I would like a quote for labels / tags.');
 ---
 
